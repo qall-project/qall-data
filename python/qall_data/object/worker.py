@@ -30,14 +30,19 @@ class WorkerEnvironment:
     image: str = "python:3.12"
     requirements: list[str] = field(default_factory=list)
     type: str = field(default=__TYPE)
-    dockerfile: Optional[str] = None
+    dockerfile: Optional[str] = field(default=None)
 
-    def to_dict(self) -> dict[str, Any]:
-        return {
+    def to_dict(self) -> dict:
+        out = {
             "image": self.image,
             "requirements": sorted(self.requirements),
             "type": self.__TYPE,
         }
+
+        if self.dockerfile:
+            out["dockerfile"] = self.dockerfile
+
+        return out
 
     def to_block(self, codec: Codec = DEFAULT_CODEC) -> Block:
         h, d = codec.encode(self.to_dict())
