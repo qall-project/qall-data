@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qall-data"
+version = "0.1.1"
+description = "Qall data python package"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "dataclasses",
+    "dataclasses-json>=0.6.7",
+    "py-ipld-dag==0.3.0",
+]
+
+[tool.setuptools_scm]
+
+[project.urls]
+Repository = "https://github.com/qall-project/qall-data"
