@@ -57,7 +57,7 @@ class WorkerEnvironment:
             )
 
         return WorkerEnvironment(
-            image=data.get("image", "python:3.12"),
+            image=data.get("image", "python:3.13"),
             requirements=list(data.get("requirements", [])),
         )
 
