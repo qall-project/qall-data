@@ -23,6 +23,13 @@ dependencies = [
     "py-ipld-dag==0.3.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest-cov>=7.1.0",
+    "pytest>=9.1.0",
+    "pytest-progress>=1.4.0",
+]
+
 [tool.setuptools_scm]
 
 [project.urls]
