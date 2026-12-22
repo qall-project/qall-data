@@ -11,7 +11,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from .task_run import TaskRun, TaskRunStatus, TaskRunOutput
 from .tag import Tag
 from .task import (
     TaskEnvironment,

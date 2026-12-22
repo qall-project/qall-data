@@ -27,12 +27,13 @@ class Tag:
 
     name: str
     version: str
+    root_hash: str = ""
 
     def to_dict(self) -> dict:
-        return {
-            "name": self.name,
-            "version": self.version,
-        }
+        out = {"name": self.name, "version": self.version}
+        if self.root_hash:
+            out["root_hash"] = self.root_hash
+        return out
 
     @property
     def uri(self) -> str:

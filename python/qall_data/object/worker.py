@@ -14,9 +14,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Optional
 
-from qall.codec import Codec, DEFAULT_CODEC
+from qall_data.codec import Codec, DEFAULT_CODEC
 
 from .block import Block
 
@@ -30,6 +30,7 @@ class WorkerEnvironment:
     image: str = "python:3.12"
     requirements: list[str] = field(default_factory=list)
     type: str = field(default=__TYPE)
+    dockerfile: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -69,15 +70,25 @@ class WorkerPayload:
     code_format: str = field(default="")
     environment: dict = field(default_factory=dict)
     runtime: dict = field(default_factory=dict)
+    metadata: dict = field(default_factory=dict)
     type: str = field(default=__TYPE)
 
     def to_dict(self) -> dict:
         return {
             "code": self.code,
             "code_format": self.code_format,
-            "environment": self.environment,
+            "environment": (
+                self.environment.to_dict()
+                if isinstance(self.environment, WorkerEnvironment)
+                else self.environment
+            ),
             "runtime": self.runtime,
             "type": self.__TYPE,
+            "metadata": (
+                self.metadata.to_dict()
+                if isinstance(self.metadata, WorkerMetadata)
+                else self.metadata
+            ),
         }
 
     def to_block(self, codec: Codec = DEFAULT_CODEC) -> Block:
@@ -223,3 +234,10 @@ class WorkerDag:
     @property
     def items(self):
         return self.nodes + self.payloads
+
+    def find(self, hash: str):
+        for i in self.items:
+            if i.hash == hash:
+                return i
+
+        return None

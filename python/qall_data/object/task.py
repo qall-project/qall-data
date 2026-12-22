@@ -14,7 +14,7 @@
 from dataclasses import dataclass, field
 from typing import Optional
 
-from qall.codec import Codec, DEFAULT_CODEC
+from qall_data.codec import Codec, DEFAULT_CODEC
 
 from .block import Block
 from .resource_contraint import ClassicalResourceConstraints, QuantumResourceConstraints
@@ -26,16 +26,22 @@ class TaskEnvironment:
 
     __TYPE = "task_environment"
 
-    image: str
+    image: str = ""
     requirements: list[str] = field(default_factory=list)
+    dockerfile: Optional[str] = field(default=None)
     type: str = field(default=__TYPE)
 
     def to_dict(self) -> dict:
-        return {
+        out = {
             "image": self.image,
             "requirements": sorted(self.requirements),
             "type": self.__TYPE,
         }
+
+        if self.dockerfile:
+            out["dockerfile"] = self.dockerfile
+
+        return out
 
 
 @dataclass(frozen=True)
@@ -123,14 +129,14 @@ class TaskPayload:
                 f"payload.from_block failed due to different type of raw block data {block_type}"
             )
 
-        env = data.get("environment", {})
-
+        env = data.get("environment") or {}
         return TaskPayload(
             code=data.get("code", ""),
             code_format=data.get("code_format", ""),
             environment=TaskEnvironment(
-                image=env.get("image"),
-                requirements=env.get("requirements"),
+                image=env.get("image", ""),
+                requirements=list(env.get("requirements") or []),
+                dockerfile=env.get("dockerfile"),
             ),
             runtime=data.get("runtime", {}),
             metadata=data.get("metadata", {}),
