@@ -65,8 +65,7 @@ jobs:
         with:
           packages-dir: python/dist/
           skip-existing: true
-          # Uncomment below if using a token instead of PyPI Trusted Publishing (OIDC):
-          # password: ${{ secrets.PYPI_API_TOKEN }}
+          password: ${{ secrets.PYPI_API_TOKEN }}
 
   publish-go:
     name: Tag & publish Go module
