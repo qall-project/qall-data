@@ -26,7 +26,7 @@ class TaskEnvironment:
 
     __TYPE = "task_environment"
 
-    image: str = ""
+    image: str = "python:3.13"
     requirements: list[str] = field(default_factory=list)
     dockerfile: Optional[str] = field(default=None)
     type: str = field(default=__TYPE)

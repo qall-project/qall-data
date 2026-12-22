@@ -122,6 +122,7 @@ type WorkerPayload struct {
 	CodeFormat  string
 	Environment map[string]any
 	Runtime     map[string]any
+	Metadata    map[string]any
 	Type        string
 }
 
@@ -131,6 +132,7 @@ func (p WorkerPayload) ToMap() map[string]any {
 		"code_format": p.CodeFormat,
 		"environment": nonNilMap(p.Environment),
 		"runtime":     nonNilMap(p.Runtime),
+		"metadata":    nonNilMap(p.Metadata),
 		"type":        TypeWorkerPayload,
 	}
 }
@@ -181,12 +183,14 @@ func WorkerPayloadFromBlock(b Block, c codec.Codec) (WorkerPayload, error) {
 
 	envMap, _ := getMap(data, "environment")
 	runtimeMap, _ := getMap(data, "runtime")
+	metaMap, _ := getMap(data, "metadata")
 
 	return WorkerPayload{
 		Code:        getString(data, "code", ""),
 		CodeFormat:  getString(data, "code_format", ""),
 		Environment: nonNilMap(envMap),
 		Runtime:     nonNilMap(runtimeMap),
+		Metadata:    nonNilMap(metaMap),
 		Type:        TypeWorkerPayload,
 	}, nil
 }

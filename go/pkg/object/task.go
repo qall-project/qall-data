@@ -13,6 +13,8 @@ const (
 	TypeTaskResource    = "task_resource"
 	TypeTaskPayload     = "task_payload"
 	TypeTaskNode        = "task_node"
+
+	DefaultTaskImage = "python:3.13"
 )
 
 type TaskEnvironment struct {

@@ -234,9 +234,18 @@ def test_export_cross_language_parity_vectors():
     )
 
     vectors = {
-        "task_payload": {"hash": tp.to_block().hash, "data_hex": tp.to_block().data.hex()},
+        "task_payload": {
+            "hash": tp.to_block().hash,
+            "data_hex": tp.to_block().data.hex(),
+        },
         "task_node": {"hash": tn.to_block().hash, "data_hex": tn.to_block().data.hex()},
-        "worker_payload": {"hash": wp.to_block().hash, "data_hex": wp.to_block().data.hex()},
-        "worker_node": {"hash": wn.to_block().hash, "data_hex": wn.to_block().data.hex()},
+        "worker_payload": {
+            "hash": wp.to_block().hash,
+            "data_hex": wp.to_block().data.hex(),
+        },
+        "worker_node": {
+            "hash": wn.to_block().hash,
+            "data_hex": wn.to_block().data.hex(),
+        },
     }
     Path(parity_path).write_text(json.dumps(vectors, indent=2), encoding="utf-8")

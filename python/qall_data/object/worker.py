@@ -27,7 +27,7 @@ class WorkerEnvironment:
 
     __TYPE = "worker_environment"
 
-    image: str = "python:3.12"
+    image: str = "python:3.13"
     requirements: list[str] = field(default_factory=list)
     type: str = field(default=__TYPE)
     dockerfile: Optional[str] = field(default=None)
